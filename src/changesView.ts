@@ -309,7 +309,9 @@ export class ChangesProvider implements vscode.TreeDataProvider<Node>, vscode.Tr
     // A private scheme, so that the status colour comes from this extension and does not depend
     // on whether the built-in Git extension has opened the repository. The file icon still
     // follows the file name.
-    item.resourceUri = vscode.Uri.from({ scheme: DECORATION_SCHEME, path: '/' + abs.split(path.sep).join('/'), query: change.kind });
+    // Uri.file builds the path for each platform (POSIX paths already start with '/'), so it
+    // never begins with '//', which a URI without an authority may not have.
+    item.resourceUri = vscode.Uri.file(abs).with({ scheme: DECORATION_SCHEME, query: change.kind });
     const dir = path.posix.dirname(change.path);
     const parts: string[] = [];
     if (this.mode === 'list' && dir !== '.') {
