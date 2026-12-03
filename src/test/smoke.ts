@@ -21,7 +21,7 @@ async function until(what: string, check: () => boolean | Promise<boolean>, time
 }
 
 async function test(log: (line: string) => void): Promise<void> {
-  const ext = vscode.extensions.getExtension<Api>('local.multirepo-git');
+  const ext = vscode.extensions.getExtension<Api>('slq.multirepo-git');
   assert.ok(ext, 'extension not found');
   const api = await ext.activate();
   await api.ready;

@@ -3,7 +3,7 @@
   "displayName": "Multi-Repo Git",
   "description": "IntelliJ-style Git for workspaces with many repositories: one changes list, one commit, one Update Project.",
   "version": "0.3.0",
-  "publisher": "local",
+  "publisher": "slq",
   "license": "MIT",
   "engines": {
     "vscode": "^1.90.0"
