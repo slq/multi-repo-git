@@ -1,0 +1,511 @@
+{
+  "name": "multirepo-git",
+  "displayName": "Multi-Repo Git",
+  "description": "IntelliJ-style Git for workspaces with many repositories: one changes list, one commit, one Update Project.",
+  "version": "0.3.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "SCM Providers"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "multirepoGit",
+          "title": "Git Projects",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "multirepoGit": [
+        {
+          "type": "webview",
+          "id": "multirepoGit.commitView",
+          "name": "Commit",
+          "initialSize": 2
+        },
+        {
+          "id": "multirepoGit.changes",
+          "name": "Local Changes",
+          "initialSize": 6
+        },
+        {
+          "id": "multirepoGit.repositories",
+          "name": "Repositories",
+          "visibility": "collapsed",
+          "initialSize": 3
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "multirepoGit.changes",
+        "contents": "Scanning for Git repositories…",
+        "when": "multirepoGit.state == scanning"
+      },
+      {
+        "view": "multirepoGit.changes",
+        "contents": "No Git repositories found in this workspace.\n[Rescan](command:multirepoGit.rescan)",
+        "when": "multirepoGit.state == empty"
+      },
+      {
+        "view": "multirepoGit.changes",
+        "contents": "No local changes.\n[Update Project](command:multirepoGit.updateProject)",
+        "when": "multirepoGit.state == ready"
+      }
+    ],
+    "commands": [
+      {
+        "command": "multirepoGit.updateProject",
+        "title": "Update Project",
+        "category": "Git Projects",
+        "icon": "$(repo-pull)"
+      },
+      {
+        "command": "multirepoGit.pushAll",
+        "title": "Push…",
+        "category": "Git Projects",
+        "icon": "$(repo-push)"
+      },
+      {
+        "command": "multirepoGit.fetchAll",
+        "title": "Fetch All Repositories",
+        "category": "Git Projects",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "multirepoGit.commit",
+        "title": "Commit Selected Changes",
+        "category": "Git Projects",
+        "icon": "$(check)"
+      },
+      {
+        "command": "multirepoGit.commitAndPush",
+        "title": "Commit and Push Selected Changes",
+        "category": "Git Projects"
+      },
+      {
+        "command": "multirepoGit.checkoutBranch",
+        "title": "Checkout Branch in All Repositories…",
+        "category": "Git Projects",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "multirepoGit.newBranch",
+        "title": "New Branch in Repositories…",
+        "category": "Git Projects",
+        "icon": "$(add)"
+      },
+      {
+        "command": "multirepoGit.refresh",
+        "title": "Refresh",
+        "category": "Git Projects",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "multirepoGit.rescan",
+        "title": "Rescan Repositories",
+        "category": "Git Projects"
+      },
+      {
+        "command": "multirepoGit.showOutput",
+        "title": "Show Git Output",
+        "category": "Git Projects"
+      },
+      {
+        "command": "multirepoGit.viewAsTree",
+        "title": "View as Tree",
+        "category": "Git Projects",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "multirepoGit.viewAsList",
+        "title": "View as List",
+        "category": "Git Projects",
+        "icon": "$(list-flat)"
+      },
+      {
+        "command": "multirepoGit.openChange",
+        "title": "Show Diff",
+        "category": "Git Projects",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "multirepoGit.openFile",
+        "title": "Open File",
+        "category": "Git Projects",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "multirepoGit.rollback",
+        "title": "Rollback…",
+        "category": "Git Projects",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "multirepoGit.repo.update",
+        "title": "Update",
+        "category": "Git Projects",
+        "icon": "$(repo-pull)"
+      },
+      {
+        "command": "multirepoGit.repo.push",
+        "title": "Push",
+        "category": "Git Projects",
+        "icon": "$(repo-push)"
+      },
+      {
+        "command": "multirepoGit.repo.fetch",
+        "title": "Fetch",
+        "category": "Git Projects"
+      },
+      {
+        "command": "multirepoGit.repo.checkout",
+        "title": "Checkout Branch…",
+        "category": "Git Projects"
+      },
+      {
+        "command": "multirepoGit.repo.openTerminal",
+        "title": "Open in Terminal",
+        "category": "Git Projects",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "multirepoGit.changelist.new",
+        "title": "New Changelist…",
+        "category": "Git Projects",
+        "icon": "$(add)"
+      },
+      {
+        "command": "multirepoGit.changelist.setActive",
+        "title": "Set Active Changelist",
+        "category": "Git Projects",
+        "icon": "$(pass)"
+      },
+      {
+        "command": "multirepoGit.changelist.rename",
+        "title": "Rename Changelist…",
+        "category": "Git Projects"
+      },
+      {
+        "command": "multirepoGit.changelist.delete",
+        "title": "Delete Changelist",
+        "category": "Git Projects"
+      },
+      {
+        "command": "multirepoGit.changelist.moveTo",
+        "title": "Move to Another Changelist…",
+        "category": "Git Projects"
+      },
+      {
+        "command": "multirepoGit.changelist.moveLines",
+        "title": "Move Changed Lines to Another Changelist…",
+        "category": "Git Projects"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "multirepoGit.updateProject",
+        "key": "ctrl+t",
+        "mac": "cmd+t"
+      },
+      {
+        "command": "multirepoGit.commit",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "focusedView == multirepoGit.changes"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "multirepoGit.changelist.new",
+          "when": "view == multirepoGit.changes",
+          "group": "navigation@0"
+        },
+        {
+          "command": "multirepoGit.updateProject",
+          "when": "view == multirepoGit.changes || view == multirepoGit.repositories",
+          "group": "navigation@1"
+        },
+        {
+          "command": "multirepoGit.pushAll",
+          "when": "view == multirepoGit.changes || view == multirepoGit.repositories",
+          "group": "navigation@2"
+        },
+        {
+          "command": "multirepoGit.checkoutBranch",
+          "when": "view == multirepoGit.changes || view == multirepoGit.repositories",
+          "group": "navigation@3"
+        },
+        {
+          "command": "multirepoGit.viewAsList",
+          "when": "view == multirepoGit.changes && multirepoGit.viewMode == tree",
+          "group": "navigation@4"
+        },
+        {
+          "command": "multirepoGit.viewAsTree",
+          "when": "view == multirepoGit.changes && multirepoGit.viewMode == list",
+          "group": "navigation@4"
+        },
+        {
+          "command": "multirepoGit.refresh",
+          "when": "view == multirepoGit.changes || view == multirepoGit.repositories",
+          "group": "navigation@5"
+        },
+        {
+          "command": "multirepoGit.fetchAll",
+          "when": "view == multirepoGit.changes || view == multirepoGit.repositories",
+          "group": "1_ops@1"
+        },
+        {
+          "command": "multirepoGit.newBranch",
+          "when": "view == multirepoGit.changes || view == multirepoGit.repositories",
+          "group": "1_ops@2"
+        },
+        {
+          "command": "multirepoGit.rescan",
+          "when": "view == multirepoGit.changes || view == multirepoGit.repositories",
+          "group": "2_misc@1"
+        },
+        {
+          "command": "multirepoGit.showOutput",
+          "when": "view == multirepoGit.changes || view == multirepoGit.repositories",
+          "group": "2_misc@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "multirepoGit.openFile",
+          "when": "view == multirepoGit.changes && viewItem == file",
+          "group": "inline@1"
+        },
+        {
+          "command": "multirepoGit.rollback",
+          "when": "view == multirepoGit.changes && viewItem == file",
+          "group": "inline@2"
+        },
+        {
+          "command": "multirepoGit.repo.update",
+          "when": "viewItem == repo",
+          "group": "inline@1"
+        },
+        {
+          "command": "multirepoGit.repo.push",
+          "when": "viewItem == repo",
+          "group": "inline@2"
+        },
+        {
+          "command": "multirepoGit.openChange",
+          "when": "view == multirepoGit.changes && viewItem == file",
+          "group": "1_open@1"
+        },
+        {
+          "command": "multirepoGit.openFile",
+          "when": "view == multirepoGit.changes && viewItem == file",
+          "group": "1_open@2"
+        },
+        {
+          "command": "multirepoGit.rollback",
+          "when": "view == multirepoGit.changes",
+          "group": "2_modify@1"
+        },
+        {
+          "command": "multirepoGit.repo.update",
+          "when": "viewItem == repo",
+          "group": "3_repo@1"
+        },
+        {
+          "command": "multirepoGit.repo.fetch",
+          "when": "viewItem == repo",
+          "group": "3_repo@2"
+        },
+        {
+          "command": "multirepoGit.repo.push",
+          "when": "viewItem == repo",
+          "group": "3_repo@3"
+        },
+        {
+          "command": "multirepoGit.repo.checkout",
+          "when": "viewItem == repo",
+          "group": "3_repo@4"
+        },
+        {
+          "command": "multirepoGit.repo.openTerminal",
+          "when": "viewItem == repo",
+          "group": "4_misc@1"
+        },
+        {
+          "command": "multirepoGit.changelist.setActive",
+          "when": "view == multirepoGit.changes && viewItem =~ /^changelist/ && !(viewItem =~ /active/)",
+          "group": "inline@1"
+        },
+        {
+          "command": "multirepoGit.changelist.setActive",
+          "when": "view == multirepoGit.changes && viewItem =~ /^changelist/ && !(viewItem =~ /active/)",
+          "group": "0_changelist@1"
+        },
+        {
+          "command": "multirepoGit.changelist.rename",
+          "when": "view == multirepoGit.changes && viewItem =~ /^changelist/",
+          "group": "0_changelist@2"
+        },
+        {
+          "command": "multirepoGit.changelist.delete",
+          "when": "view == multirepoGit.changes && viewItem =~ /^changelist/ && !(viewItem =~ /default/)",
+          "group": "0_changelist@3"
+        },
+        {
+          "command": "multirepoGit.changelist.new",
+          "when": "view == multirepoGit.changes && viewItem =~ /^(changelist|unversioned)/",
+          "group": "0_changelist@4"
+        },
+        {
+          "command": "multirepoGit.changelist.moveTo",
+          "when": "view == multirepoGit.changes && viewItem =~ /^(file|dir|repo)$/",
+          "group": "2_modify@0"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "multirepoGit.openChange",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.openFile",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.rollback",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.repo.update",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.repo.push",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.repo.fetch",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.repo.checkout",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.repo.openTerminal",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.viewAsTree",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.viewAsList",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.changelist.setActive",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.changelist.rename",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.changelist.delete",
+          "when": "false"
+        },
+        {
+          "command": "multirepoGit.changelist.moveTo",
+          "when": "false"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "multirepoGit.changelist.moveLines",
+          "when": "resourceScheme == file && multirepoGit.state == ready",
+          "group": "9_multirepoGit@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Multi-Repo Git",
+      "properties": {
+        "multirepoGit.scanDepth": {
+          "type": "number",
+          "default": 4,
+          "minimum": 0,
+          "description": "How many folder levels below each workspace folder are searched for Git repositories."
+        },
+        "multirepoGit.ignoredFolders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "node_modules",
+            "build",
+            "target",
+            "dist",
+            "out"
+          ],
+          "description": "Folder names that are never searched for repositories and whose file changes never trigger a refresh. Folders starting with a dot are always skipped."
+        },
+        "multirepoGit.updateMethod": {
+          "type": "string",
+          "enum": [
+            "merge",
+            "rebase",
+            "branchDefault"
+          ],
+          "enumDescriptions": [
+            "Merge incoming changes into the current branch (git pull --no-rebase).",
+            "Rebase the current branch on top of incoming changes (git pull --rebase).",
+            "Plain git pull: whatever each repository's Git configuration says."
+          ],
+          "default": "merge",
+          "description": "How Update Project brings in remote changes. Local changes are stashed and restored automatically."
+        },
+        "multirepoGit.concurrency": {
+          "type": "number",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 32,
+          "description": "How many repositories are updated, fetched or pushed at the same time."
+        },
+        "multirepoGit.networkTimeoutSeconds": {
+          "type": "number",
+          "default": 300,
+          "minimum": 10,
+          "description": "A pull, fetch or push that runs longer than this is stopped."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "test:git": "npm run compile && node out/test/gitTest.js",
+    "test:smoke": "npm run compile && node out/test/runSmoke.js",
+    "package": "npm run compile && vsce package --no-dependencies --allow-missing-repository --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}
